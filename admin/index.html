@@ -6,13 +6,12 @@
     <meta name="robots" content="noindex">
     <title>لوحة التحكم - د. سارة الوكيل</title>
     <link rel="icon" href="/logo.png">
-    <link rel="stylesheet" href="/admin/admin.css?v=1">
+    <link rel="stylesheet" href="/admin/admin.css?v=2">
 </head>
 <body>
     <header>
         <img src="/logo.png" alt="" width="44" height="44">
         <h1>لوحة التحكم</h1>
-        <span id="status" role="status"></span>
         <a href="/" target="_blank">افتح الموقع</a>
         <button id="logout" class="quiet" hidden>خروج</button>
     </header>
@@ -32,8 +31,10 @@
     </main>
     <p id="fatal" class="card error" role="alert" hidden></p>
 
+    <p id="status" role="status"></p>
+
     <script src="/admin/supabase.js"></script>
     <script src="/content.js?v=1"></script>
-    <script src="/admin/admin.js?v=1"></script>
+    <script src="/admin/admin.js?v=2"></script>
 </body>
 </html>

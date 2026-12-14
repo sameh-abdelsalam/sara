@@ -2,16 +2,25 @@ const $ = id => document.getElementById(id);
 const FREE_BYTES = 1e9; // Supabase free plan storage
 const STOP_BYTES = 9e8;
 const TABS = { gallery: 'معرض الأعمال', stories: 'قصص النجاح', reviews: 'شهادات العملاء', clients: 'عملائي', contact: 'التواصل' };
+const HELP = {
+    gallery: 'صور صفحة «معرض الأعمال»، مقسّمة شركات. دوس على اسم الشركة عشان تفتح صورها',
+    stories: 'الصور اللي بتتبدّل في قسم «قصص النجاح» في الصفحة الرئيسية. الموقع بيعرض 6 منها عشوائي',
+    reviews: 'صور آراء العملاء في شريط «شهادات عملائنا»',
+    clients: 'لوجوهات الشركات في قسم «عملائي»',
+    contact: 'أرقام ولينكات التواصل في كل صفحات الموقع'
+};
+const ORDER_HELP = 'لتغيير مكان صورة اكتب رقم ترتيبها الجديد. «إخفاء» بيشيلها من الموقع ويسيبها هنا، و«مسح» نهائي';
 const CONTACT = {
-    phone: ['التليفون', /^\+\d{8,15}$/, 'بكود الدولة، مثال: +201110015326'],
+    phone: ['التليفون', /^\+\d{8,15}$/, 'بكود الدولة، مثال: \u2066+201110015326\u2069'],
     whatsapp: ['الواتساب', /^\d{8,15}$/, 'أرقام بس بكود الدولة، مثال: 201110015326'],
-    facebook: ['فيسبوك', /^https:\/\/\S+$/, 'اللينك كامل ويبدأ بـ https://'],
-    instagram: ['إنستجرام', /^https:\/\/\S+$/, 'اللينك كامل ويبدأ بـ https://'],
-    tiktok: ['تيك توك', /^https:\/\/\S+$/, 'اللينك كامل ويبدأ بـ https://'],
-    youtube: ['يوتيوب', /^https:\/\/\S+$/, 'اللينك كامل ويبدأ بـ https://']
+    facebook: ['فيسبوك', /^https:\/\/\S+$/, 'اللينك كامل ويبدأ بـ \u2066https://\u2069'],
+    instagram: ['إنستجرام', /^https:\/\/\S+$/, 'اللينك كامل ويبدأ بـ \u2066https://\u2069'],
+    tiktok: ['تيك توك', /^https:\/\/\S+$/, 'اللينك كامل ويبدأ بـ \u2066https://\u2069'],
+    youtube: ['يوتيوب', /^https:\/\/\S+$/, 'اللينك كامل ويبدأ بـ \u2066https://\u2069']
 };
 
 let db, rows = {}, tab = 'gallery', used = 0, busy = false;
+const opened = new WeakSet(); // Companies left open, so a save does not close them
 
 const el = (tag, props = {}, ...children) => {
     const node = Object.assign(document.createElement(tag), props);
@@ -119,7 +128,7 @@ async function upload(files, list) {
 const uploadButton = list => {
     const input = el('input', { type: 'file', accept: 'image/*', multiple: true });
     input.onchange = () => input.files.length && change(() => upload([...input.files], list()));
-    return el('label', { className: 'upload' }, 'أضف صور', input);
+    return el('label', { className: 'upload' }, '+ إضافة صور', input);
 };
 
 const placeInput = (list, index, label) => {
@@ -133,7 +142,7 @@ const placeInput = (list, index, label) => {
 };
 
 function photoCard(list, item, index) {
-    const controls = el('div', {}, placeInput(list, index, 'الترتيب'));
+    const controls = el('div', {}, placeInput(list, index, 'رقم الترتيب'));
     if (tab === 'clients') {
         const name = el('input', { value: item.name || '', placeholder: 'اسم العميل', ariaLabel: 'اسم العميل', maxLength: 80 });
         name.onchange = () => change(() => { item.name = name.value.trim(); });
@@ -141,13 +150,16 @@ function photoCard(list, item, index) {
     }
     controls.append(
         el('button', { className: 'quiet', textContent: item.hidden ? 'إظهار' : 'إخفاء', onclick: () => change(() => { item.hidden = !item.hidden; }) }),
-        el('button', { className: 'quiet', textContent: 'مسح', onclick: () => confirm('تمسح الصورة دي من الموقع؟') && change(() => { list.splice(index, 1); return filesOf(item.src); }) })
+        el('button', { className: 'danger', textContent: 'مسح', onclick: () => confirm('تمسح الصورة دي من الموقع؟') && change(() => { list.splice(index, 1); return filesOf(item.src); }) })
     );
     return el('div', { className: 'photo' + (item.hidden ? ' off' : '') },
-        el('img', { src: '/' + photoUrl(item.src, 'thumb'), alt: item.name || `صورة ${index + 1}`, loading: 'lazy' }), controls);
+        el('img', { src: '/' + photoUrl(item.src, 'thumb'), alt: item.name || `صورة ${index + 1}`, loading: 'lazy' }),
+        ...(item.hidden ? [el('span', { className: 'badge', textContent: 'مخفية عن الموقع' })] : []), controls);
 }
 
-const photoGrid = list => el('div', { className: 'grid' }, ...list.map((item, i) => photoCard(list, item, i)));
+const photoGrid = list => list.length
+    ? el('div', { className: 'grid' }, ...list.map((item, i) => photoCard(list, item, i)))
+    : el('p', { className: 'hint', textContent: 'لسه مفيش صور هنا' });
 
 function companyCard(company, index, companies) {
     const name = (field, label) => {
@@ -155,12 +167,15 @@ function companyCard(company, index, companies) {
         input.onchange = () => input.value.trim() ? change(() => { company[field] = input.value.trim(); }) : (input.value = company[field]);
         return el('label', {}, label, input);
     };
-    return el('div', { className: 'card' },
-        el('div', { className: 'bar' }, placeInput(companies, index, 'الترتيب'), name('ar', 'الاسم بالعربي'), name('en', 'الاسم بالإنجليزي'),
-            uploadButton(() => company.photos),
-            el('button', { className: 'quiet', textContent: 'مسح الشركة', onclick: () => confirm(`تمسح «${company.ar}» وكل صورها (${company.photos.length})؟`)
+    const card = el('details', { className: 'card', open: opened.has(company) },
+        el('summary', {}, el('strong', { textContent: company.ar }), el('span', { className: 'hint', textContent: `عدد الصور: ${company.photos.length}` })),
+        el('div', { className: 'bar' }, name('ar', 'اسم الشركة بالعربي'), name('en', 'اسم الشركة بالإنجليزي'), placeInput(companies, index, 'ترتيب الشركة')),
+        el('div', { className: 'bar' }, uploadButton(() => company.photos),
+            el('button', { className: 'danger', textContent: 'مسح الشركة كلها', onclick: () => confirm(`تمسح «${company.ar}» وكل صورها (${company.photos.length})؟`)
                 && change(() => { companies.splice(index, 1); return company.photos.flatMap(photo => filesOf(photo.src)); }) })),
         photoGrid(company.photos));
+    card.ontoggle = () => card.open ? opened.add(company) : opened.delete(company);
+    return card;
 }
 
 function contactForm(contact) {
@@ -169,7 +184,7 @@ function contactForm(contact) {
         form.append(el('label', {}, label, el('input', { name: key, value: contact[key] || '', dir: 'ltr' }), el('span', { className: 'hint', textContent: hint })));
     }
     const error = el('p', { className: 'error', role: 'alert' });
-    form.append(el('p', { className: 'hint', textContent: 'الخانة الفاضية بتخفي الأيقونة من الموقع' }), error, el('button', { textContent: 'حفظ' }));
+    form.append(el('p', { className: 'hint', textContent: 'الخانة الفاضية بتخفي الأيقونة من الموقع' }), error, el('button', { textContent: 'حفظ بيانات التواصل' }));
     form.onsubmit = e => {
         e.preventDefault();
         const values = Object.fromEntries([...new FormData(form)].map(([key, value]) => [key, value.trim()]));
@@ -188,14 +203,20 @@ function draw() {
     }));
     const value = rows[tab].value, view = $('view');
     view.className = tab;
-    if (tab === 'contact') return view.replaceChildren(contactForm(value));
-    if (tab === 'gallery') return view.replaceChildren(
-        el('div', { className: 'bar' }, el('button', { textContent: 'أضف شركة', onclick: () => {
+    const intro = el('div', { className: 'intro' }, el('h2', { textContent: TABS[tab] }), el('p', { textContent: HELP[tab] }));
+    if (tab === 'contact') return view.replaceChildren(intro, contactForm(value));
+    intro.append(el('p', { className: 'hint', textContent: ORDER_HELP }));
+    if (tab !== 'gallery') return view.replaceChildren(intro, el('div', { className: 'bar' }, uploadButton(() => value)), photoGrid(value));
+    view.replaceChildren(intro,
+        el('div', { className: 'bar' }, el('button', { textContent: '+ إضافة شركة جديدة', onclick: () => {
             const name = prompt('اسم الشركة بالعربي')?.trim();
-            if (name) change(() => { value.unshift({ ar: name, en: name, photos: [] }); });
-        } }), el('span', { className: 'hint', textContent: 'الشركة بتظهر على الموقع بعد أول صورة' })),
+            if (!name) return;
+            const company = { ar: name, en: name, photos: [] };
+            opened.add(company);
+            change(() => { value.unshift(company); });
+        } })),
+        el('p', { className: 'hint', textContent: 'الشركة الجديدة بتظهر على الموقع بعد أول صورة' }),
         ...value.map(companyCard));
-    view.replaceChildren(el('div', { className: 'card' }, el('div', { className: 'bar' }, uploadButton(() => value)), photoGrid(value)));
 }
 
 async function open(session) {

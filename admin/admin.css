@@ -9,38 +9,70 @@ h1 { font-size: 1.25rem; }
 h2 { font-size: 1.3rem; }
 a { color: #ff9a76; }
 
-header { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 12px; padding: 10px 20px; background: #000; }
+header { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 16px; padding: 10px 20px; background: #000; }
 header img { border-radius: 8px; }
-#status { margin-inline-start: auto; color: #aaa; font-size: .9rem; }
 
-button, .upload { font: inherit; font-weight: 500; min-height: 44px; padding: 8px 18px; border: 0; border-radius: 10px; background: #d9420f; color: #fff; cursor: pointer; display: inline-flex; align-items: center; }
+/* Save messages: always in sight, at the bottom of the screen */
+#status { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 3; width: max-content; max-width: calc(100% - 32px); padding: 12px 24px; border-radius: 12px; background: #000; border: 1px solid #d9420f; text-align: center; }
+#status:empty { display: none; }
+
+button, .upload { font: inherit; font-weight: 500; min-height: 44px; padding: 8px 22px; border: 0; border-radius: 10px; background: #d9420f; color: #fff; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
 button.quiet { background: #ffffff1f; }
+button.danger { background: none; border: 1px solid #ff9a8a80; color: #ff9a8a; }
 button:disabled { opacity: .5; cursor: default; }
 :focus-visible, .upload:focus-within { outline: 2px solid #ff9a76; outline-offset: 2px; }
-input { font: inherit; width: 100%; min-height: 44px; padding: 8px 12px; border: 1px solid #ffffff40; border-radius: 10px; background: #00000059; color: inherit; }
-label { display: block; }
+input { font: inherit; width: 100%; min-height: 44px; padding: 8px 12px; border: 1px solid #ffffff40; border-radius: 10px; background: #00000059; color: inherit; text-align: center; }
+label { display: block; text-align: center; }
 .upload input { position: absolute; width: 1px; height: 1px; min-height: 0; opacity: 0; }
 
-main { max-width: 1200px; margin: auto; padding: 20px; }
-.card { background: #00000066; border-radius: 16px; padding: 20px; margin-bottom: 20px; }
-#login, #fatal { max-width: 400px; margin: 10vh auto; }
-#login { display: grid; gap: 14px; width: calc(100% - 40px); }
+main { max-width: 1000px; margin: auto; padding: 24px 20px 100px; text-align: center; }
+.card { background: #00000066; border-radius: 16px; padding: 20px; margin-bottom: 14px; }
+#login, #fatal { max-width: 400px; margin: 10vh auto; text-align: center; }
+#login { display: grid; gap: 16px; width: calc(100% - 40px); }
 .error { color: #ff9a8a; }
 .hint, #usage { color: #b5b5c5; font-size: .9rem; }
+#usage { margin-top: 28px; }
 
-#tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+#tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 28px; }
 #tabs button { background: #ffffff1f; }
 #tabs button[aria-current] { background: #d9420f; }
+.intro { max-width: 640px; margin: 0 auto 20px; display: grid; gap: 6px; }
+.intro h2 { font-size: 1.7rem; }
 
-.bar { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; margin-bottom: 16px; }
-.bar label:not(.upload) { flex: 1 1 180px; }
-.bar label.place { flex: 0 0 90px; }
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 14px; }
-.photo { background: #ffffff14; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
-.photo img { width: 100%; aspect-ratio: 4/3; object-fit: cover; background: #1a1a2e; }
+.bar { display: flex; flex-wrap: wrap; align-items: end; justify-content: center; gap: 12px; margin-bottom: 18px; }
+.bar label:not(.upload) { flex: 1 1 180px; max-width: 300px; }
+.bar label.place { flex: 0 0 120px; }
+.gallery > .hint { margin: -8px 0 20px; }
+
+summary { cursor: pointer; min-height: 44px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px; }
+summary strong { font-weight: 500; font-size: 1.2rem; }
+summary::after { content: 'فتح الصور'; padding: 4px 14px; border-radius: 8px; background: #ffffff1f; font-size: .9rem; }
+details[open] summary::after { content: 'إغلاق'; }
+details.card { padding-block: 12px; }
+details[open] summary { margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid #ffffff26; }
+
+.grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+.photo { position: relative; width: 200px; background: #ffffff14; border-radius: 12px; overflow: hidden; }
+.photo img { display: block; width: 100%; aspect-ratio: 4/3; object-fit: cover; background: #1a1a2e; }
 .clients .photo img { object-fit: contain; background: #fff; }
 .photo.off img { opacity: .3; }
-.photo div { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 8px; }
-.photo button { flex: 1; padding: 6px; justify-content: center; font-size: .9rem; }
-.photo label { display: flex; align-items: center; gap: 6px; width: 100%; font-size: .9rem; }
-.contact { display: grid; gap: 14px; max-width: 560px; }
+.badge { position: absolute; top: 8px; left: 50%; transform: translateX(-50%); width: max-content; padding: 2px 10px; border-radius: 8px; background: #000; font-size: .85rem; }
+.photo div { display: flex; flex-wrap: wrap; gap: 8px; padding: 10px; }
+.photo button { flex: 1; padding: 6px; font-size: .9rem; }
+.photo label { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; font-size: .9rem; }
+.photo label input { width: 70px; }
+.contact.card { display: grid; gap: 18px; max-width: 520px; margin: auto; }
+.contact .hint { display: block; }
+
+@media (max-width: 500px) {
+    h1 { font-size: 1.05rem; }
+    header { gap: 10px; padding: 8px 10px; }
+    header img { width: 36px; height: 36px; }
+    header button { padding: 6px 12px; }
+    summary { gap: 8px; }
+    main { padding-inline: 12px; }
+    .card { padding: 14px 10px; }
+    .grid { gap: 10px; }
+    .photo { width: calc(50% - 5px); }
+    .photo label { flex-direction: column; gap: 2px; }
+}
