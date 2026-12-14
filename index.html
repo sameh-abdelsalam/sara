@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>د. سارة الوكيل - مطورة مبيعات ومدربة محترفة</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="logo.png?v=2">
+    <link rel="icon" type="image/png" sizes="16x16" href="logo.png?v=2">
+    <link rel="apple-touch-icon" sizes="180x180" href="logo.png?v=2">
+    <link rel="shortcut icon" href="logo.png?v=2">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="preload" href="fonts/thmanyahsans-Medium.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="style.css?v=8">
+    <link rel="stylesheet" href="animations-enhancements.css">
+    <link rel="stylesheet" href="performance-optimizations.css">
+    <link rel="stylesheet" href="reviews.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+        media="print" onload="this.media='all'">
+    <script src="translations.js?v=12" defer></script>
+</head>
+
+<body>
+    <!-- Loading Screen -->
+    <div class="loading-screen">
+        <div class="loading-content">
+            <div class="loading-text">سارة الوكيـــل</div>
+            <div class="loading-spinner"></div>
+        </div>
+    </div>
+
+    <!-- Adobe Icons Animated Background -->
+    <div class="neon-shapes">
+        <div class="neon-shape"></div>
+        <div class="neon-shape"></div>
+        <div class="neon-shape"></div>
+        <div class="neon-shape"></div>
+        <div class="neon-pen"></div>
+        <div class="neon-curve"></div>
+    </div>
+
+    <header class="main-header">
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo-language-section">
+                    <a href="#home" class="logo">
+                        <img src="logo.png" alt="Dr. Sara Elwakil Logo" class="logo-img">
+                    </a>
+                    <button class="language-toggle" onclick="toggleLanguage()">English</button>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="#home" class="nav-link" data-translate="nav_home">الرئيسية</a></li>
+                    <li><a href="#about" class="nav-link" data-translate="nav_about">من أنا</a></li>
+                    <li><a href="#services" class="nav-link" data-translate="nav_services">خدماتي</a></li>
+                    <li><a href="#testimonials" class="nav-link" data-translate="nav_testimonials">قصص النجاح</a></li>
+                    <li><a href="#customer-reviews" class="nav-link" data-translate="nav_reviews">شهادات عملائنا</a>
+                    </li>
+                    <li><a href="#process" class="nav-link" data-translate="nav_process">خطوات العمل</a></li>
+                    <li><a href="#contact" class="nav-link" data-translate="nav_contact">تواصل معي</a></li>
+                </ul>
+                <button class="menu-toggle" aria-label="Toggle menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero" id="home">
+            <div class="hero-bg-overlay"></div>
+            <!-- Sales Icons Background -->
+            <div class="hero-adobe-icons">
+                <div class="sales-icon" data-icon="chart-line"></div>
+                <div class="sales-icon" data-icon="users"></div>
+                <div class="sales-icon" data-icon="handshake"></div>
+                <div class="sales-icon" data-icon="trophy"></div>
+                <div class="sales-icon" data-icon="bullseye"></div>
+                <div class="sales-icon" data-icon="rocket"></div>
+            </div>
+            <div class="container fade-up">
+                <h1 data-translate="hero_title">د. سارة الوكيل</h1>
+                <p class="subtitle" data-translate="hero_subtitle">بساعد شركتك تبني وتطوّر قسم مبيعات قوي <br>يحقق أرقام
+                    حقيقية وينمّي البزنس بثقة واستمرار</p>
+                <div class="hero-actions">
+                    <a href="#contact" class="hero-btn" data-translate="hero_cta">ابدأ الآن</a>
+                    <a href="https://wa.me/201110015326" data-contact="whatsapp" target="_blank" rel="noopener" class="hero-btn" data-translate="nav_contact">تواصل معي</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="about" id="about">
+            <div class="container">
+                <div class="about-grid fade-up">
+                    <div class="about-content">
+                        <h2 data-translate="about_title">مين أنا؟</h2>
+                        <div class="about-text-with-icon">
+                            <i class="fas fa-user-circle about-icon"></i>
+                            <p data-translate="about_text1">أنا <strong>د.سارة الوكيل</strong>، مطوّرة مبيعات ومدربة،
+                                بساعد الشركات والمصانع في إنشاء وتطوير أقسام المبيعات ووضع خطط وحلول عملية لمشكلات
+                                البيع، علشان نضمن نمو واستقرار الأداء البيعي.</p>
+                        </div>
+                        <div class="about-text-with-icon">
+                            <i class="fas fa-star about-icon"></i>
+                            <p data-translate="about_text2">بؤمن إن نجاح المبيعات بيبدأ من قوة الفريق، علشان كده شغلي
+                                بيركّز على تأهيل أفراد التيم من أول أقل فرد فيه لحد ما يبقوا أبطال مبيعات بيحققوا أرقام
+                                قياسية في وقت قصير.</p>
+                        </div>
+                        <div class="about-text-with-icon">
+                            <i class="fas fa-globe-americas about-icon"></i>
+                            <p data-translate="about_text3">من خلال شغلي في مختلف المجالات والبلدان اكتشفت فين الثغرات
+                                اللي بتوقع المبيعات ومتخليهاش مستقرة</p>
+                        </div>
+                        <div class="about-text-with-icon">
+                            <i class="fas fa-handshake about-icon"></i>
+                            <p data-translate="about_text4">رؤيتي عن البيع إنه مش مجرد كلام أو أساليب إقناع، لكنه قناعة
+                                حقيقية بالمنتج وبناء ثقة وولاء طويل المدى مع العميل.</p>
+                        </div>
+                    </div>
+                    <div class="about-image">
+                        <img src="heroo.jpeg" alt="Sara Al-Wakil Portrait">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="achievements" id="achievements">
+            <div class="container">
+                <div class="section-header fade-up">
+                    <h2 data-translate="achievements_title" class="neon-text">إنجازاتي بالأرقام</h2>
+                    <p data-translate="achievements_subtitle">نتائج حقيقية وملموسة</p>
+                </div>
+                <div class="achievements-grid">
+                    <div class="achievement-card fade-up" style="transition-delay: 0.1s;">
+                        <div class="achievement-icon">
+                            <i class="fas fa-building"></i>
+                        </div>
+                        <div class="achievement-number" data-target="75">0</div>
+                        <div class="achievement-label" data-translate="achievements_companies">شركة ومصنع</div>
+                    </div>
+                    <div class="achievement-card fade-up" style="transition-delay: 0.2s;">
+                        <div class="achievement-icon">
+                            <i class="fas fa-user-graduate"></i>
+                        </div>
+                        <div class="achievement-number" data-target="350">0</div>
+                        <div class="achievement-label" data-translate="achievements_trained">موظف مبيعات تم تدريبهم
+                        </div>
+                    </div>
+                    <div class="achievement-card fade-up" style="transition-delay: 0.3s;">
+                        <div class="achievement-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="achievement-number" data-target="150">0</div>
+                        <div class="achievement-label" data-translate="achievements_growth">% متوسط نمو المبيعات</div>
+                    </div>
+                    <div class="achievement-card fade-up" style="transition-delay: 0.4s;">
+                        <div class="achievement-icon">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <div class="achievement-number" data-target="95">0</div>
+                        <div class="achievement-label" data-translate="achievements_satisfaction">% رضا العملاء</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="skills" id="skills">
+            <div class="container">
+                <div class="section-header fade-up">
+                    <h2 data-translate="skills_title">مجالات الخبرة</h2>
+                    <p data-translate="skills_subtitle">خبرات متنوعة في تطوير وإدارة المبيعات</p>
+                </div>
+                <div class="skills-grid">
+                    <div class="skill-card fade-up" style="transition-delay: 0.1s;">
+                        <div class="skill-icon">
+                            <i class="fas fa-chalkboard-teacher" style="font-size: 60px; color: #00d4ff;"></i>
+                        </div>
+                        <h3 data-translate="skill_1_title">التدريب والتطوير</h3>
+                        <p class="skill-description" data-translate="skill_1_desc">تصميم برامج تدريبية متخصصة لتأهيل فرق
+                            المبيعات وتطوير مهاراتهم البيعية والتفاوضية لتحقيق أفضل النتائج</p>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-progress="95"></div>
+                        </div>
+                        <span class="skill-percentage">95%</span>
+                    </div>
+                    <div class="skill-card fade-up" style="transition-delay: 0.2s;">
+                        <div class="skill-icon">
+                            <i class="fas fa-chart-line" style="font-size: 60px; color: #ff6b00;"></i>
+                        </div>
+                        <h3 data-translate="skill_2_title">مراقبة ومتابعة أداء فريق المبيعات</h3>
+                        <p class="skill-description" data-translate="skill_2_desc">متابعة دقيقة لأداء الفريق وتحليل
+                            المؤشرات الرئيسية لضمان تحقيق الأهداف وتحسين الإنتاجية بشكل مستمر</p>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-progress="92"></div>
+                        </div>
+                        <span class="skill-percentage">92%</span>
+                    </div>
+                    <div class="skill-card fade-up" style="transition-delay: 0.3s;">
+                        <div class="skill-icon">
+                            <i class="fas fa-bullseye" style="font-size: 60px; color: #00ff88;"></i>
+                        </div>
+                        <h3 data-translate="skill_3_title">استراتيجية البيع</h3>
+                        <p class="skill-description" data-translate="skill_3_desc">وضع خطط واستراتيجيات بيعية مبتكرة
+                            ومخصصة تتناسب مع طبيعة كل نشاط تجاري لتحقيق النمو المستدام</p>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-progress="90"></div>
+                        </div>
+                        <span class="skill-percentage">90%</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="services" id="services">
+            <div class="container">
+                <div class="section-header fade-up">
+                    <h2 data-translate="services_title">خدماتي</h2>
+                    <p data-translate="services_subtitle">بقدم حلول تطور من البزنس الخاص بيك وترفع من كفاءة التيم وتزود
+                        مبيعاتك</p>
+                </div>
+                <div class="services-grid">
+                    <div class="service-card fade-up" style="transition-delay: 0.1s;">
+                        <i class="fas fa-building"></i>
+                        <h3 data-translate="service_1_title">تطوير أقسام المبيعات</h3>
+                        <p data-translate="service_1_desc">تدريب الموظفين - عمل Script للمكالمات - تسليم نظام CRM -
+                            متابعة شهرية</p>
+                    </div>
+                    <div class="service-card fade-up" style="transition-delay: 0.2s;">
+                        <i class="fas fa-graduation-cap"></i>
+                        <h3 data-translate="service_2_title">تدريب فرق المبيعات</h3>
+                        <p data-translate="service_2_desc">كورس سيلز محترف يغطي جميع أساسيات البيع المتقدم</p>
+                    </div>
+                    <div class="service-card fade-up" style="transition-delay: 0.3s;">
+                        <i class="fas fa-rocket"></i>
+                        <h3 data-translate="service_3_title">إنشاء أقسام المبيعات</h3>
+                        <p data-translate="service_3_desc">خطة تشغيل كاملة - تعيين وتدريب - CRM - تحديد التارجت
+                            والعمولات</p>
+                    </div>
+                    <div class="service-card fade-up" style="transition-delay: 0.4s;">
+                        <i class="fas fa-user-tie"></i>
+                        <h3 data-translate="service_4_title">الإشراف على فريق المبيعات</h3>
+                        <p data-translate="service_4_desc">متابعة يومية - نصائح وتوجيه - تصحيح الأخطاء - تقارير دورية
+                        </p>
+                    </div>
+                    <div class="service-card fade-up" style="transition-delay: 0.5s;">
+                        <i class="fas fa-file-alt"></i>
+                        <h3 data-translate="service_5_title">عمل Script سيناريو المكالمة</h3>
+                        <p data-translate="service_5_desc">سيناريو واضح للمكالمة لضمان تحقيق الهدف وجودة عالية</p>
+                    </div>
+                    <div class="service-card fade-up" style="transition-delay: 0.6s;">
+                        <i class="fas fa-chart-line"></i>
+                        <h3 data-translate="service_6_title">تسليم نظام CRM</h3>
+                        <p data-translate="service_6_desc">نظام متابعة وتحليل البيانات + تدريب التيم + متابعة شهرية</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="why-me" id="why-me">
+            <div class="container">
+                <div class="section-header fade-up">
+                    <h2 data-translate="why_me_title">ليه تختارني؟</h2>
+                </div>
+                <div class="why-me-grid">
+                    <div class="why-me-image fade-up">
+                        <img src="heroo.jpeg" alt="Why Choose Me Image" loading="lazy" decoding="async">
+                    </div>
+                    <div class="why-me-content fade-up" style="transition-delay: 0.2s;">
+                        <ul>
+                            <li><i class="fas fa-check-circle"></i> <span data-translate="why_me_point1">خبرة عملية
+                                    حقيقية في بناء وتطوير أقسام المبيعات من الصفر</span></li>
+                            <li><i class="fas fa-check-circle"></i> <span data-translate="why_me_point2">حلول عملية
+                                    مجرّبة ومثبت نجاحها في أسواق مختلفة</span></li>
+                            <li><i class="fas fa-check-circle"></i> <span data-translate="why_me_point3">متابعة شخصية
+                                    ودعم مستمر لفريقك حتى تحقيق النتائج</span></li>
+                            <li><i class="fas fa-check-circle"></i> <span data-translate="why_me_point4">تسليم أنظمة CRM
+                                    متكاملة مع تدريب عملي للفريق</span></li>
+                            <li><i class="fas fa-check-circle"></i> <span data-translate="why_me_point5">فهم عميق
+                                    لتحديات المبيعات في السوق المصري والخليجي</span></li>
+                            <li><i class="fas fa-check-circle"></i> <span data-translate="why_me_point6">نتائج ملموسة
+                                    وأرقام حقيقية في وقت قصير</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Success Stories Section -->
+        <section class="testimonials" id="testimonials">
+            <div class="container">
+                <div class="section-header fade-up">
+                    <h2 data-translate="testimonials_title" class="neon-text">قصص النجاح</h2>
+                    <p data-translate="testimonials_subtitle">شهادات عملائنا تتحدث عن نفسها</p>
+                </div>
+                <div class="testimonials-grid testimonials-fixed" id="testimonialsGrid">
+                    <!-- Filled by testimonials-loader.js -->
+                </div>
+                <div class="testimonials-cta">
+                    <a href="gallery/" class="hero-btn">
+                        <i class="fas fa-images"></i>
+                        <span data-translate="nav_gallery">معرض الأعمال</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Customer Reviews Section -->
+        <section class="customer-reviews" id="customer-reviews">
+            <div class="container">
+                <div class="section-header fade-up">
+                    <h2 data-translate="customer_reviews_title" class="neon-text">شهادات عملائنا</h2>
+                    <p data-translate="customer_reviews_subtitle">ثقة عملائنا هي سر نجاحنا</p>
+                </div>
+                <div class="reviews-wrapper fade-up">
+                    <div class="reviews-scroll-container">
+                        <!-- Reviews generated by JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Clients Section -->
+        <section class="clients" id="clients">
+            <div class="container">
+                <div class="section-header fade-up">
+                    <h2 data-translate="clients_title" class="neon-text">عملائي</h2>
+                    <p data-translate="clients_subtitle">شركات ومصانع وثقت في خدماتي</p>
+                </div>
+                <div class="clients-gallery" id="clientsGallery">
+                    <!-- Filled by clients-loader.js -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Process Section -->
+        <section class="process" id="process">
+            <div class="container">
+                <div class="section-header fade-up">
+                    <h2 data-translate="process_title" class="neon-text">خطوات العمل</h2>
+                    <p data-translate="process_subtitle">رحلة واضحة من البداية للنتائج</p>
+                </div>
+                <div class="process-timeline">
+                    <div class="process-step fade-up" style="transition-delay: 0.1s;">
+                        <div class="step-number">1</div>
+                        <div class="step-icon">
+                            <i class="fas fa-comments"></i>
+                        </div>
+                        <h3 data-translate="process_step1_title">الاستشارة الأولية</h3>
+                        <p data-translate="process_step1_desc">نجتمع لفهم احتياجاتك والتحديات اللي بتواجهها وأهدافك
+                            المطلوبة</p>
+                    </div>
+                    <div class="process-step fade-up" style="transition-delay: 0.2s;">
+                        <div class="step-number">2</div>
+                        <div class="step-icon">
+                            <i class="fas fa-clipboard-list"></i>
+                        </div>
+                        <h3 data-translate="process_step2_title">التحليل والتخطيط</h3>
+                        <p data-translate="process_step2_desc">تحليل شامل لوضعك الحالي ووضع خطة عمل مخصصة تناسب نشاطك
+                        </p>
+                    </div>
+                    <div class="process-step fade-up" style="transition-delay: 0.3s;">
+                        <div class="step-number">3</div>
+                        <div class="step-icon">
+                            <i class="fas fa-cogs"></i>
+                        </div>
+                        <h3 data-translate="process_step3_title">التنفيذ والتدريب</h3>
+                        <p data-translate="process_step3_desc">تطبيق الخطة وتدريب الفريق على الأدوات والأساليب الجديدة
+                        </p>
+                    </div>
+                    <div class="process-step fade-up" style="transition-delay: 0.4s;">
+                        <div class="step-number">4</div>
+                        <div class="step-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3 data-translate="process_step4_title">المتابعة والتطوير</h3>
+                        <p data-translate="process_step4_desc">متابعة دورية للأداء وتقديم الدعم والتوجيه لتحقيق أفضل
+                            النتائج</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="contact-wrapper" id="contact">
+            <div class="container">
+                <div class="contact fade-up">
+                    <h2 data-translate="contact_title">طرق التواصل</h2>
+                    <p data-translate="contact_subtitle">لنتحدث عن مشروعك القادم ونبني شيئًا رائعًا معًا.</p>
+                    <div class="contact-methods">
+                        <a href="tel:+201110015326" data-contact="phone" class="contact-card">
+                            <i class="fas fa-phone"></i>
+                        </a>
+                        <a href="https://wa.me/201110015326" data-contact="whatsapp" target="_blank" class="contact-card">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                        <a href="https://www.facebook.com/share/1FqhDZwbec/?mibextid=wwXIfr" data-contact="facebook" target="_blank"
+                            class="contact-card">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="https://www.instagram.com/sarawakil25?igsh=aHlic2dlazh6ZG5v&utm_source=qr" data-contact="instagram"
+                            target="_blank" class="contact-card">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://www.tiktok.com/@sarafarhat05?_r=1&_t=ZS-91U5ym4FeH2" data-contact="tiktok" target="_blank"
+                            class="contact-card">
+                            <i class="fab fa-tiktok"></i>
+                        </a>
+                        <a href="https://youtube.com/@saraelwakil9284?si=KVF7wl9gi91NjoMV" data-contact="youtube" target="_blank"
+                            class="contact-card">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#home" class="footer-logo"><img src="logo.png" alt="Dr. Sara Elwakil" loading="lazy"></a>
+                    <div>
+                        <h3 data-translate="hero_title">د. سارة الوكيل</h3>
+                        <p data-translate="footer_role">مطورة مبيعات ومدربة محترفة</p>
+                    </div>
+                </div>
+                <div>
+                    <h3 data-translate="footer_links_title">روابط سريعة</h3>
+                    <nav class="footer-links" aria-label="Footer">
+                        <a href="#about" data-translate="nav_about">من أنا</a>
+                        <a href="#services" data-translate="nav_services">خدماتي</a>
+                        <a href="#testimonials" data-translate="nav_testimonials">قصص النجاح</a>
+                        <a href="#customer-reviews" data-translate="nav_reviews">شهادات عملائنا</a>
+                        <a href="#process" data-translate="nav_process">خطوات العمل</a>
+                        <a href="#contact" data-translate="nav_contact">تواصل معي</a>
+                    </nav>
+                </div>
+                <div>
+                    <h3 data-translate="nav_contact">تواصل معي</h3>
+                    <a href="tel:+201110015326" data-contact="phone" class="footer-phone" dir="ltr">+20 111 001 5326</a>
+                    <div class="footer-social">
+                        <a href="https://wa.me/201110015326" data-contact="whatsapp" target="_blank" rel="noopener" aria-label="Whatsapp"><i class="fab fa-whatsapp"></i></a>
+                        <a href="https://www.facebook.com/share/1FqhDZwbec/?mibextid=wwXIfr" data-contact="facebook" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/sarawakil25?igsh=aHlic2dlazh6ZG5v&utm_source=qr" data-contact="instagram" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.tiktok.com/@sarafarhat05?_r=1&_t=ZS-91U5ym4FeH2" data-contact="tiktok" target="_blank" rel="noopener" aria-label="Tiktok"><i class="fab fa-tiktok"></i></a>
+                        <a href="https://youtube.com/@saraelwakil9284?si=KVF7wl9gi91NjoMV" data-contact="youtube" target="_blank" rel="noopener" aria-label="Youtube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p data-translate="footer_rights">© 2026 د. سارة الوكيل. جميع الحقوق محفوظة.</p>
+                <p class="footer-credit" dir="ltr" lang="en">Designed &amp; Developed by Sameh Reda
+                    <a href="https://wa.me/201023160657" target="_blank" rel="noopener" aria-label="WhatsApp Sameh Reda"><i class="fab fa-whatsapp"></i></a>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/201110015326" data-contact="whatsapp" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script src="content.js?v=1"></script>
+    <script src="script.js?v=4"></script>
+    <script src="testimonials-loader.js?v=3"></script>
+    <script src="clients-loader.js?v=3"></script>
+    <script src="customer-reviews.js?v=3"></script>
+</body>
+
+</html>

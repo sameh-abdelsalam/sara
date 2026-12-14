@@ -1,0 +1,15 @@
+{
+  "crons": [{ "path": "/api/keepalive", "schedule": "0 6 * * *" }],
+  "redirects": [
+    { "source": "/gallery.html", "destination": "/gallery/", "permanent": true },
+    { "source": "/index.html", "destination": "/", "permanent": true }
+  ],
+  "rewrites": [{ "source": "/media/:f", "destination": "/api/media?f=:f" }],
+  "headers": [
+    { "source": "/(opt|fonts)/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=2592000" }] },
+    { "source": "/admin(.*)", "headers": [
+      { "key": "X-Robots-Tag", "value": "noindex" },
+      { "key": "X-Frame-Options", "value": "DENY" }
+    ] }
+  ]
+}

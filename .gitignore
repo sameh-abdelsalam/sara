@@ -1,0 +1,23 @@
+.claude/
+.vercel
+node_modules/
+.DS_Store
+.env*
+
+# Original photos stay on the owner's computer: the site loads only the light copies in opt/
+/companies/
+/assets/
+/logos/
+/reviews/
+/صور شركات مضغوطة/
+/1.jpg
+/2.jpg
+/3.JPG
+/4.JPG
+/logo2.png
+
+# Old one-time scripts
+/compress.ps1
+/compress_images.py
+/update.js
+/update_paths.py

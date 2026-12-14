@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <!-- This page is /gallery/ : every path below starts from the site root folder -->
+    <base href="../">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>معرض الأعمال - د. سارة الوكيل</title>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="preload" href="fonts/thmanyahsans-Medium.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="style.css?v=8">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+        media="print" onload="this.media='all'">
+    <style>
+        * {
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            background: #24243e linear-gradient(135deg, #0F0C29 0%, #24243e 50%, #302B63 100%);
+            min-height: 100vh;
+            padding-top: 80px;
+            overflow-x: hidden;
+            overflow-y: scroll;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .gallery-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .gallery-header {
+            text-align: center;
+            margin-bottom: 50px;
+            color: white;
+        }
+
+        .gallery-header h1 {
+            font-size: clamp(2rem, 5vw, 3rem);
+            margin-bottom: 10px;
+            color: var(--accent-orange);
+        }
+
+        .gallery-header p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+        }
+
+        .company-section {
+            margin-bottom: 60px;
+            background: rgba(0, 0, 0, 0.6);
+            border-radius: 20px;
+            padding: 40px;
+        }
+
+        .company-title {
+            color: white;
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--accent-orange);
+        }
+
+        .images-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            contain: layout style paint;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            aspect-ratio: 4/3;
+            cursor: pointer;
+            transition: opacity 0.2s ease;
+            contain: layout style paint;
+            transform: translateZ(0);
+        }
+
+        .gallery-item:hover {
+            opacity: 0.9;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            will-change: auto;
+        }
+
+        /* Lightbox */
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 10000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .lightbox.active {
+            display: flex;
+        }
+
+        .lightbox img {
+            max-width: 90%;
+            max-height: 90vh;
+            object-fit: contain;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+            background: rgba(255, 87, 34, 0.8);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lightbox-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+            background: rgba(255, 87, 34, 0.8);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lightbox-prev {
+            left: 20px;
+        }
+
+        .lightbox-next {
+            right: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .company-section {
+                padding: 20px;
+            }
+
+            .images-grid {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Loading Screen -->
+    <div class="loading-screen">
+        <div class="loading-content">
+            <div class="loading-text">سارة الوكيـــل</div>
+            <div class="loading-spinner"></div>
+        </div>
+    </div>
+
+    <!-- Adobe Icons Animated Background -->
+    <div class="neon-shapes">
+        <div class="neon-shape"></div>
+        <div class="neon-shape"></div>
+        <div class="neon-shape"></div>
+        <div class="neon-shape"></div>
+        <div class="neon-pen"></div>
+        <div class="neon-curve"></div>
+    </div>
+
+    <header class="main-header">
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo-language-section">
+                    <a href="./" class="logo">
+                        <img src="logo.png" alt="Dr. Sara Elwakil Logo" class="logo-img">
+                    </a>
+                    <button class="language-toggle" onclick="toggleLanguage()">English</button>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="./" class="nav-link" data-translate="nav_home">الرئيسية</a></li>
+                    <li><a href="./#about" class="nav-link" data-translate="nav_about">من أنا</a></li>
+                    <li><a href="./#services" class="nav-link" data-translate="nav_services">خدماتي</a></li>
+                    <li><a href="./#testimonials" class="nav-link" data-translate="nav_testimonials">قصص
+                            النجاح</a></li>
+                    <li><a href="./#customer-reviews" class="nav-link" data-translate="nav_reviews">شهادات
+                            عملائنا</a></li>
+                    <li><a href="./#process" class="nav-link" data-translate="nav_process">خطوات العمل</a></li>
+                    <li><a href="./#contact" class="nav-link" data-translate="nav_contact">تواصل معي</a></li>
+                </ul>
+                <button class="menu-toggle" aria-label="Toggle menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <div class="gallery-container">
+        <div class="gallery-header">
+            <h1 data-translate="page_gallery_title">معرض الأعمال</h1>
+            <p data-translate="page_gallery_subtitle">مجموعة من قصص النجاح والإنجازات</p>
+        </div>
+
+        <div id="companies"></div>
+    </div>
+
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="./" class="footer-logo"><img src="logo.png" alt="Dr. Sara Elwakil" loading="lazy"></a>
+                    <div>
+                        <h3 data-translate="hero_title">د. سارة الوكيل</h3>
+                        <p data-translate="footer_role">مطورة مبيعات ومدربة محترفة</p>
+                    </div>
+                </div>
+                <div>
+                    <h3 data-translate="footer_links_title">روابط سريعة</h3>
+                    <nav class="footer-links" aria-label="Footer">
+                        <a href="./#about" data-translate="nav_about">من أنا</a>
+                        <a href="./#services" data-translate="nav_services">خدماتي</a>
+                        <a href="./#testimonials" data-translate="nav_testimonials">قصص النجاح</a>
+                        <a href="./#customer-reviews" data-translate="nav_reviews">شهادات عملائنا</a>
+                        <a href="./#process" data-translate="nav_process">خطوات العمل</a>
+                        <a href="./#contact" data-translate="nav_contact">تواصل معي</a>
+                    </nav>
+                </div>
+                <div>
+                    <h3 data-translate="nav_contact">تواصل معي</h3>
+                    <a href="tel:+201110015326" data-contact="phone" class="footer-phone" dir="ltr">+20 111 001 5326</a>
+                    <div class="footer-social">
+                        <a href="https://wa.me/201110015326" data-contact="whatsapp" target="_blank" rel="noopener" aria-label="Whatsapp"><i class="fab fa-whatsapp"></i></a>
+                        <a href="https://www.facebook.com/share/1FqhDZwbec/?mibextid=wwXIfr" data-contact="facebook" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/sarawakil25?igsh=aHlic2dlazh6ZG5v&utm_source=qr" data-contact="instagram" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.tiktok.com/@sarafarhat05?_r=1&_t=ZS-91U5ym4FeH2" data-contact="tiktok" target="_blank" rel="noopener" aria-label="Tiktok"><i class="fab fa-tiktok"></i></a>
+                        <a href="https://youtube.com/@saraelwakil9284?si=KVF7wl9gi91NjoMV" data-contact="youtube" target="_blank" rel="noopener" aria-label="Youtube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p data-translate="footer_rights">© 2026 د. سارة الوكيل. جميع الحقوق محفوظة.</p>
+                <p class="footer-credit" dir="ltr" lang="en">Designed &amp; Developed by Sameh Reda
+                    <a href="https://wa.me/201023160657" target="_blank" rel="noopener" aria-label="WhatsApp Sameh Reda"><i class="fab fa-whatsapp"></i></a>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+        <span class="lightbox-close" id="lightbox-close">&times;</span>
+        <span class="lightbox-nav lightbox-prev" id="lightbox-prev">
+            <i class="fas fa-chevron-right"></i>
+        </span>
+        <img src="" alt="Gallery Image" id="lightbox-img">
+        <span class="lightbox-nav lightbox-next" id="lightbox-next">
+            <i class="fas fa-chevron-left"></i>
+        </span>
+    </div>
+
+    <script src="translations.js?v=12"></script>
+    <script src="content.js?v=1"></script>
+    <script>
+        // Force initialization of language immediately
+        document.addEventListener('DOMContentLoaded', () => {
+            if (typeof getCurrentLanguage === 'function' && typeof setLanguage === 'function') {
+                const currentLang = getCurrentLanguage();
+                setLanguage(currentLang);
+            }
+        });
+
+        // One block per company. Names go through the translations, so the language button works on them too
+        const plain = text => text.replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
+        siteContent.then(({ gallery }) => {
+            gallery.forEach(({ ar, en, photos }, company) => {
+                const images = shown(photos).map(photo => photo.src);
+                if (!images.length) return;
+                translations.ar['company_' + company] = plain(ar);
+                translations.en['company_' + company] = plain(en || ar);
+
+                const section = document.createElement('div');
+                section.className = 'company-section';
+                section.innerHTML = `<h2 class="company-title" data-translate="company_${company}"></h2><div class="images-grid"></div>`;
+                const full = images.map(src => photoUrl(src, 'full'));
+                images.forEach((src, index) => {
+                    const item = document.createElement('div');
+                    item.className = 'gallery-item';
+
+                    const img = document.createElement('img');
+                    img.dataset.src = photoUrl(src, 'thumb');
+                    img.decoding = 'async';
+                    img.alt = `صورة ${index + 1}`;
+                    img.style.backgroundColor = '#1a1a2e';
+
+                    item.appendChild(img);
+                    item.onclick = () => openLightbox(full[index], full);
+                    section.lastElementChild.appendChild(item);
+                });
+                document.getElementById('companies').appendChild(section);
+            });
+            updatePageContent(getCurrentLanguage());
+            document.querySelectorAll('img[data-src]').forEach(img => imageObserver.observe(img));
+        });
+
+        // Intersection Observer for lazy loading
+        const imageObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const img = entry.target;
+                    img.src = img.dataset.src;
+                    img.removeAttribute('data-src');
+                    observer.unobserve(img);
+                }
+            });
+        }, {
+            rootMargin: '1000px' // Starts early, so a fast scroll finds the photos ready
+        });
+
+        // Lightbox functionality
+        let currentImages = [];
+        let currentIndex = 0;
+
+        function openLightbox(imageSrc, allImages) {
+            currentImages = allImages;
+            currentIndex = allImages.indexOf(imageSrc);
+            document.getElementById('lightbox-img').src = imageSrc;
+            document.getElementById('lightbox').classList.add('active');
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('active');
+        }
+
+        function changeImage(direction) {
+            currentIndex += direction;
+            if (currentIndex < 0) currentIndex = currentImages.length - 1;
+            if (currentIndex >= currentImages.length) currentIndex = 0;
+            document.getElementById('lightbox-img').src = currentImages[currentIndex];
+        }
+
+        document.getElementById('lightbox-close').onclick = closeLightbox;
+        document.getElementById('lightbox-prev').onclick = () => changeImage(1);
+        document.getElementById('lightbox-next').onclick = () => changeImage(-1);
+        document.getElementById('lightbox').onclick = (e) => {
+            if (e.target.id === 'lightbox') closeLightbox();
+        };
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (document.getElementById('lightbox').classList.contains('active')) {
+                if (e.key === 'Escape') closeLightbox();
+                if (e.key === 'ArrowLeft') changeImage(-1);
+                if (e.key === 'ArrowRight') changeImage(1);
+            }
+        });
+
+        // Mobile Menu Toggle
+        const menuToggle = document.querySelector('.menu-toggle');
+        const navMenu = document.querySelector('.nav-menu');
+
+        if (menuToggle) {
+            menuToggle.addEventListener('click', () => {
+                navMenu.classList.toggle('active');
+                menuToggle.classList.toggle('active');
+            });
+        }
+
+        // Close menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.navbar')) {
+                navMenu.classList.remove('active');
+                menuToggle.classList.remove('active');
+            }
+        });
+
+        // Loading Screen
+        document.addEventListener('DOMContentLoaded', () => {
+            const loadingScreen = document.querySelector('.loading-screen');
+            if (loadingScreen) {
+                loadingScreen.style.opacity = '0';
+                setTimeout(() => {
+                    loadingScreen.style.display = 'none';
+                }, 500);
+            }
+        });
+    </script>
+</body>
+
+</html>
