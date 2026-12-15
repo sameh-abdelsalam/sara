@@ -1,5 +1,4 @@
-@font-face { font-family: 'Thmanyah Sans'; src: url('/fonts/thmanyahsans-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
-@font-face { font-family: 'Thmanyah Sans'; src: url('/fonts/thmanyahsans-Medium.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Nahdi-Black'; src: url('/fonts/Nahdi-Black.ttf') format('truetype'); font-display: swap; }
 
 :root {
     color-scheme: dark;
@@ -16,7 +15,7 @@
 
 * { box-sizing: border-box; margin: 0; }
 [hidden] { display: none !important; }
-body { font: 400 .95rem/1.6 'Thmanyah Sans', sans-serif; color: var(--text); min-height: 100vh; background: linear-gradient(135deg, #0f0c29, #24243e 50%, #302b63) fixed #24243e; }
+body { font: 400 .95rem/1.6 'Nahdi-Black', sans-serif; font-synthesis: none; color: var(--text); min-height: 100vh; background: linear-gradient(135deg, #0f0c29, #24243e 50%, #302b63) fixed #24243e; }
 h1, h2, button, label, strong, .button { font-weight: 500; }
 h1, h2, #sidebar { font-feature-settings: 'ss01'; }
 h1 { font-size: 1.1rem; line-height: 1.4; }
@@ -135,3 +134,5 @@ dialog form { display: grid; gap: 14px; }
     .photo label input { width: 58px; padding: 6px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+/* Nahdi Black draws the Latin dot like a comma: emails and links keep a plain font */
+[dir=ltr], #usage { font-family: system-ui, sans-serif; }
