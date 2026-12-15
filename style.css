@@ -1,17 +1,7 @@
 /* Font Face */
 @font-face {
-    font-family: 'Thmanyah Sans';
-    src: url('fonts/thmanyahsans-Regular.woff2') format('woff2');
-    font-weight: 400;
-    font-style: normal;
-    font-display: swap;
-}
-
-@font-face {
-    font-family: 'Thmanyah Sans';
-    src: url('fonts/thmanyahsans-Medium.woff2') format('woff2');
-    font-weight: 500;
-    font-style: normal;
+    font-family: 'Nahdi-Black';
+    src: url('/fonts/Nahdi-Black.ttf') format('truetype');
     font-display: swap;
 }
 
@@ -26,7 +16,7 @@
     --card-bg: rgba(255, 255, 255, 0.05);
     --border-color: rgba(255, 255, 255, 0.1);
     --shadow-color: rgba(0, 0, 0, 0.5);
-    --font-primary: 'Thmanyah Sans', sans-serif;
+    --font-primary: 'Nahdi-Black', sans-serif;
 
     /* Responsive breakpoints - Standard viewport sizes */
     --breakpoint-xs: 320px;

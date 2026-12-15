@@ -229,25 +229,6 @@ const translations = {
     }
 };
 
-// Tatweel (ـــ): stretches one word in each phrase, the longest one that can take it, nearest its end.
-// The texts above stay plain, so search engines and the page title never get the character.
-function kashida(text) {
-    return text.split(/(<br>|(?<=[،.])\s)/).map(phrase => {
-        const words = [...phrase.matchAll(/[ء-ي\u064B-\u0652]+/g)].sort((a, b) => b[0].length - a[0].length);
-        for (const { 0: word, index } of words) {
-            for (let i = word.length - 2; i >= 1; i--) {
-                const [letter, next] = [word[i], word[i + 1]];
-                // Skip letters that do not join the next one, vowel marks, and the joined shape «لا».
-                if (/[بتثجحخسشصضطظعغفقكلمنهيئ]/.test(letter) && /[ء-ي]/.test(next) && next !== 'ء' && !/ل[اأإآ]/.test(letter + next)) {
-                    const at = index + i + 1;
-                    return phrase.slice(0, at) + 'ـــ' + phrase.slice(at);
-                }
-            }
-        }
-        return phrase;
-    }).join('');
-}
-
 // Function to get current language with safety check
 function getCurrentLanguage() {
     let lang = localStorage.getItem('language');
@@ -298,7 +279,7 @@ function updatePageContent(lang) {
                 element.placeholder = t[key];
             } else {
                 // Use innerHTML to preserve line breaks <br> or other formatting
-                element.innerHTML = lang === 'ar' && !element.closest('nav') ? kashida(t[key]) : t[key];
+                element.innerHTML = t[key];
             }
         }
     });
